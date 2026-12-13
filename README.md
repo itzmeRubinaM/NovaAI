@@ -1,31 +1,75 @@
+<div align="center">
+
+<img src="public/favicon.svg" width="74" alt="NovaAI">
+
 # NovaAI
 
-**Your AI Productivity & Career Hub**
+**From a first résumé review to a practice interview.**
 
-NovaAI is a full-featured SaaS web application that brings AI-powered resume analysis, cover letter generation, interview preparation, portfolio reviews, career coaching, task management, and note-taking into one polished, Apple/Linear/Notion-inspired workspace.
+![React](https://img.shields.io/badge/React-19-22D3EE?style=flat-square)
+![Vite](https://img.shields.io/badge/Vite-7C3AED?style=flat-square&logo=vite&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-F59E0B?style=flat-square&logo=firebase&logoColor=111827)
+![Gemini](https://img.shields.io/badge/Gemini-4338CA?style=flat-square)
 
----
+[Workspace](#workspace) · [Quick start](#quick-start) · [Setup and deployment](#configuration) · [Source map](#source-map)
 
-## ✨ Features
+</div>
+
+## Workspace
+
+Pick a role you want to apply for. Review a sample résumé, draft a letter for that role and use the interview questions to decide what to practise next.
+
+| Goal | Start here | What to explore |
+| --- | --- | --- |
+| Improve an application | [Résumé analyzer](src/pages/ResumeAnalyzer.jsx) · [Cover letter](src/pages/CoverLetterGenerator.jsx) | PDF text extraction, feedback and role-specific drafts |
+| Prepare for interviews | [Interview prep](src/pages/InterviewPrep.jsx) · [Career chat](src/pages/AIChat.jsx) | Practice questions, sample answers and follow-up prompts |
+| Review a body of work | [Portfolio review](src/pages/PortfolioReview.jsx) | Suggestions for presenting projects |
+| Plan the next session | [Tasks](src/pages/Tasks.jsx) · [Notes](src/pages/Notes.jsx) · [Analytics](src/pages/Analytics.jsx) | Action items, notes and progress charts |
+
+> [!IMPORTANT]
+> AI requests can send document text and prompts to Gemini. Use synthetic résumés for demos. Review generated claims before using them in an application. Scores are estimates and cannot predict an employer’s decision.
+
+## Quick start
+
+```sh
+git clone https://github.com/itzmeRubinaM/NovaAI.git
+cd NovaAI
+npm ci
+```
+
+Follow the [configuration guide](#configuration) before starting the app. Use a local environment file and keep it out of Git. Values prefixed with `VITE_` reach browser code. Move Gemini calls behind an authenticated backend before a public deployment.
+
+| Command | Action |
+| --- | --- |
+| `npm run dev` | Start Vite |
+| `npm run lint` | Check the source with ESLint |
+| `npm run build` | Build into `dist/` |
+| `npm run preview` | Serve the built site locally |
+
+## Source map
+
+- [App routing](src/App.jsx) and [protected routes](src/components/common/ProtectedRoute.jsx) connect views with the [authentication context](src/context/AuthContext.jsx).
+- [Prompts](src/constants/prompts.js) and the [Gemini service](src/services/geminiService.js) control what the model receives.
+- [Firebase modules](src/firebase) cover authentication, Firestore and storage. [Chart components](src/components/charts) render analytics with Recharts.
+
+<details>
+<summary><strong>Full feature list and implementation stack</strong></summary>
 
 | Feature | Description |
 |---|---|
-| 🔐 **Authentication** | Email/password + Google sign-in, email verification, password reset, protected routes |
-| 📄 **AI Resume Analyzer** | Upload a PDF, get an ATS score, strengths/weaknesses, keyword suggestions, formatting review, and a downloadable PDF report |
-| ✉️ **AI Cover Letter Generator** | Tailored, ready-to-send cover letters by company, role, job description, and tone |
-| 🎤 **AI Interview Preparation** | Role- and difficulty-specific questions with model answers, tips, and saved sessions |
-| 🎨 **AI Portfolio Review** | UI, UX, accessibility, and performance scoring with a prioritized improvement report |
-| 💬 **AI Career Chat** | Markdown-rendered chat with typing animation, suggested prompts, and persistent history |
-| ✅ **Task Manager** | Priorities, categories, due dates, search, filters, and progress tracking |
-| 🗒️ **Smart Notes** | Markdown notes with live preview, pin, archive, search |
-| 📊 **Analytics** | Pie, bar, and line charts for task stats, study time, and resume score history |
-| ⚙️ **Settings** | Profile & avatar, light/dark theme, notification preferences, account deletion |
+| **Authentication** | Email/password + Google sign-in, email verification, password reset, protected routes |
+| **AI Resume Analyzer** | Upload a PDF, get an ATS score, strengths/weaknesses, keyword suggestions, formatting review, and a downloadable PDF report |
+| **AI Cover Letter Generator** | Tailored, ready-to-send cover letters by company, role, job description, and tone |
+| **AI Interview Preparation** | Role- and difficulty-specific questions with model answers, tips, and saved sessions |
+| **AI Portfolio Review** | UI, UX, accessibility, and performance scoring with a prioritized improvement report |
+| **AI Career Chat** | Markdown-rendered chat with typing animation, suggested prompts, and persistent history |
+| **Task Manager** | Priorities, categories, due dates, search, filters, and progress tracking |
+| **Smart Notes** | Markdown notes with live preview, pin, archive, search |
+| **Analytics** | Pie, bar, and line charts for task stats, study time, and resume score history |
+| **Settings** | Profile & avatar, light/dark theme, notification preferences, account deletion |
 
 Built with glassmorphism, gradients, soft shadows, floating background shapes, and Framer Motion micro-interactions throughout — fully responsive, with light and dark mode.
 
----
-
-## 🛠 Tech Stack
 
 - **React 19** + **Vite**
 - **Tailwind CSS** (+ `@tailwindcss/typography`)
@@ -39,110 +83,11 @@ Built with glassmorphism, gradients, soft shadows, floating background shapes, a
 - **pdfjs-dist** for resume PDF text extraction
 - **React Hot Toast**, **Lucide React**, **React Markdown**
 
----
+</details>
 
-## 📁 Folder Structure
+## Configuration
 
-```
-novaai/
-├── public/
-│   ├── favicon.svg
-│   └── robots.txt
-├── src/
-│   ├── assets/
-│   │   └── illustrations/
-│   ├── components/
-│   │   ├── ui/              # Button, Card, Input, Modal, Badge, Skeleton, Avatar,
-│   │   │                     # Dropdown, Tooltip, Tabs, ProgressRing, EmptyState, ThemeToggle
-│   │   ├── dashboard/        # StatCard, ActivityFeed, QuickActions, AISuggestionCard,
-│   │   │                     # MotivationalQuote, UpcomingTasks
-│   │   ├── charts/           # TaskPieChart, StudyBarChart, ResumeScoreLineChart
-│   │   └── common/           # ProtectedRoute, AnimatedBackground, PageHeader
-│   ├── layout/                # DashboardLayout, AuthLayout, Sidebar, Topbar, MobileNav
-│   ├── pages/
-│   │   ├── auth/               # Login, Signup, ForgotPassword
-│   │   ├── Dashboard.jsx
-│   │   ├── ResumeAnalyzer.jsx
-│   │   ├── CoverLetterGenerator.jsx
-│   │   ├── InterviewPrep.jsx
-│   │   ├── PortfolioReview.jsx
-│   │   ├── AIChat.jsx
-│   │   ├── Notes.jsx
-│   │   ├── Tasks.jsx
-│   │   ├── Analytics.jsx
-│   │   ├── Settings.jsx
-│   │   └── NotFound.jsx
-│   ├── hooks/                 # useAuth, useTheme, useLocalStorage, useDebounce
-│   ├── services/              # geminiService + one service per AI feature + task/note services
-│   ├── firebase/               # config, auth, firestore, storage
-│   ├── context/                # AuthContext, ThemeContext
-│   ├── utils/                  # cn, formatDate, validators, pdfExport, extractPdfText
-│   ├── constants/               # navigation, quotes, prompts
-│   ├── styles/                   # animations (shared Framer Motion variants)
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── .env.example
-├── index.html
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-├── postcss.config.js
-├── eslint.config.js
-└── README.md
-```
-
----
-
-## 🚀 Getting Started
-
-### 1. Install dependencies
-
-```bash
-npm install
-```
-
-### 2. Configure environment variables
-
-Copy the example file and fill in your own keys:
-
-```bash
-cp .env.example .env
-```
-
-See [Firebase Setup](#-firebase-setup) and [Gemini API Setup](#-gemini-api-setup) below for where to get each value.
-
-### 3. Run the dev server
-
-```bash
-npm run dev
-```
-
-The app runs at `http://localhost:5173`.
-
-### 4. Build for production
-
-```bash
-npm run build
-```
-
-Output is generated in `dist/`.
-
-### 5. Preview the production build locally
-
-```bash
-npm run preview
-```
-
-### 6. Lint
-
-```bash
-npm run lint
-```
-
----
-
-## 🔥 Firebase Setup
+### Firebase Setup
 
 1. Go to the [Firebase Console](https://console.firebase.google.com/) and create a new project.
 2. Under **Build → Authentication → Sign-in method**, enable **Email/Password** and **Google**.
@@ -195,7 +140,7 @@ npm run lint
 
 ---
 
-## 🤖 Gemini API Setup
+### Gemini API Setup
 
 1. Get an API key from [Google AI Studio](https://aistudio.google.com/apikey).
 2. Add it to your `.env`:
@@ -211,7 +156,7 @@ npm run lint
 
 ---
 
-## ☁️ Deploy
+### Deploy
 
 ### Firebase Hosting
 
@@ -240,24 +185,9 @@ Set your `VITE_*` environment variables in the Vercel dashboard under **Project 
 
 ---
 
-## 📸 Screenshots
+## 📸
 
-> Add screenshots of your running app here once deployed — for example:
->
-> - `docs/screenshots/dashboard.png` — Dashboard overview
-> - `docs/screenshots/resume-analyzer.png` — AI Resume Analyzer results
-> - `docs/screenshots/ai-chat.png` — AI Career Chat
-> - `docs/screenshots/tasks.png` — Task Manager
->
-> Then embed them here:
->
-> ```md
-> ![Dashboard](docs/screenshots/dashboard.png)
-> ```
-
----
-
-## 🧩 Design System
+## Design System
 
 | Token | Value |
 |---|---|
@@ -272,6 +202,6 @@ Glassmorphism cards, animated gradient backgrounds, floating blurred shapes, sof
 
 ---
 
-## 📄 License
+## License
 
 This project was generated as a starter template. Use it, modify it, and ship it as your own.
