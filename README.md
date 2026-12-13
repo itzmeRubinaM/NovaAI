@@ -41,10 +41,14 @@ Follow the [configuration guide](#configuration) before starting the app. Use a 
 
 | Command | Action |
 | --- | --- |
-| `npm run dev` | Start Vite |
-| `npm run lint` | Check the source with ESLint |
-| `npm run build` | Build into `dist/` |
-| `npm run preview` | Serve the built site locally |
+| 
+pm run dev` | Start Vite |
+| 
+pm run lint` | Check the source with ESLint |
+| 
+pm run build` | Build into `dist/` |
+| 
+pm run preview` | Serve the built site locally |
 
 ## Source map
 
@@ -70,6 +74,8 @@ Follow the [configuration guide](#configuration) before starting the app. Use a 
 
 Built with glassmorphism, gradients, soft shadows, floating background shapes, and Framer Motion micro-interactions throughout — fully responsive, with light and dark mode.
 
+
+### Technology stack
 
 - **React 19** + **Vite**
 - **Tailwind CSS** (+ `@tailwindcss/typography`)
@@ -158,7 +164,7 @@ Built with glassmorphism, gradients, soft shadows, floating background shapes, a
 
 ### Deploy
 
-### Firebase Hosting
+#### Firebase Hosting
 
 ```bash
 npm install -g firebase-tools
@@ -168,7 +174,7 @@ npm run build
 firebase deploy
 ```
 
-### Vercel
+#### Vercel
 
 ```bash
 npm install -g vercel
@@ -177,15 +183,15 @@ vercel
 
 Set your `VITE_*` environment variables in the Vercel dashboard under **Project → Settings → Environment Variables**.
 
-### Netlify
+#### Netlify
 
-- Build command: `npm run build`
+- Build command: 
+pm run build`
 - Publish directory: `dist`
 - Add your `VITE_*` environment variables under **Site settings → Environment variables**.
 
 ---
 
-## 📸
 
 ## Design System
 
